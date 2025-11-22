@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mensagemzinha</title>
+<style>
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #fff0f5;
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+  .container {
+    position: relative;
+    display: inline-block;
+    padding: 20px;
+  }
+  h1 {
+    position: relative;
+    color: pink;
+    font-size: 2em;
+    z-index: 1;
+    text-align: center;
+  }
+  canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+  }
+</style>
+</head>
+<body>
+<h1>Você é linda!</h1>
+<div class="container">
+  <canvas id="heartCanvas" width="400" height="400"></canvas>
+  <h1>Você é linda!</h1>
+</div>
+<script>
+  const canvas = document.getElementById('heartCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function drawHeart() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.scale(1, -1); // inverter eixo y para facilitar o desenho
+
+    // Desenho do coração grande
+    ctx.beginPath();
+    const size = 200; // tamanho total do coração
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(-size, -size / 2, -size, size / 3, 0, size);
+    ctx.bezierCurveTo(size, size / 3, size, -size / 2, 0, 0);
+    ctx.closePath();
+    ctx.fillStyle = 'blue';
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  drawHeart();
+</script>
+</body>
+</html>
+
